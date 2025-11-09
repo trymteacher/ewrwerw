@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz om energi</title>
+    <meta charset='UTF-8'>
+    <script>
+        let currentQuestion = 0;
+        const questions = [{'question': 'Hva skjer med elektrisk energi i en lampe når den lyser?', 'options': ['Den lagres som kjemisk energi', 'Den omdannes til strålingsenergi', 'Den går tapt som lyd'], 'answer': 'Den omdannes til strålingsenergi'}, {'question': 'Hvorfor er LED-pærer mer energieffektive enn glødelamper?', 'options': ['De bruker mer strøm', 'De gir mindre lys', 'De har lavere energitap'], 'answer': 'De har lavere energitap'}, {'question': 'Hvordan fungerer en varmepumpe?', 'options': ['Den lager strøm', 'Den flytter varmeenergi fra utsiden til innsiden', 'Den omdanner lys til varme'], 'answer': 'Den flytter varmeenergi fra utsiden til innsiden'}, {'question': 'Hva er elektrisk strøm?', 'options': ['Bevegelse av elektroner', 'Lys som sendes ut', 'Varme som overføres'], 'answer': 'Bevegelse av elektroner'}, {'question': 'Hva måles strømstyrke og spenning i?', 'options': ['Watt og joule', 'Ampere og volt', 'Newton og meter'], 'answer': 'Ampere og volt'}, {'question': 'Hva skjer når elektroner møter høy motstand?', 'options': ['De akselererer', 'De stopper helt', 'Det kreves høyere spenning for å drive strømmen'], 'answer': 'Det kreves høyere spenning for å drive strømmen'}, {'question': 'Hvordan omdanner en elektrisk motor energi?', 'options': ['Fra varme til lys', 'Fra elektrisk energi til bevegelsesenergi', 'Fra lyd til elektrisk energi'], 'answer': 'Fra elektrisk energi til bevegelsesenergi'}, {'question': 'Hva er kjemisk energi?', 'options': ['Energi i lys', 'Energi lagret i kjemiske bindinger', 'Energi fra elektrisk strøm'], 'answer': 'Energi lagret i kjemiske bindinger'}, {'question': 'Hvordan får mennesker og dyr energi fra mat?', 'options': ['Gjennom fotosyntese', 'Gjennom celleånding', 'Gjennom fordamping'], 'answer': 'Gjennom celleånding'}, {'question': 'Hva skjer ved forbrenning av ved og olje?', 'options': ['Det dannes elektrisk strøm', 'Det frigjøres varmeenergi', 'Det dannes vann'], 'answer': 'Det frigjøres varmeenergi'}, {'question': 'Hva er en firetaktsmotor?', 'options': ['En elektrisk motor', 'En type forbrenningsmotor med fire trinn', 'En motor som bruker vann'], 'answer': 'En type forbrenningsmotor med fire trinn'}, {'question': 'Hva er et vanlig energitap i forbrenningsmotorer?', 'options': ['Lyd', 'Bevegelse', 'Varme og friksjon'], 'answer': 'Varme og friksjon'}];
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            let html = `<h2>Spørsmål ${currentQuestion + 1}</h2><p>${q.question}</p>`;
+            q.options.forEach(opt => {
+                html += `<label><input type='radio' name='option' value='${opt}'> ${opt}</label><br>`;
+            });
+            html += `<br><button onclick='submitAnswer()'>Svar</button>`;
+            document.getElementById('quiz').innerHTML = html;
+            document.getElementById('feedback').innerHTML = "";
+        }
+
+        function submitAnswer() {
+            const selected = document.querySelector('input[name="option"]:checked');
+            if (!selected) {
+                alert("Velg et svar før du fortsetter.");
+                return;
+            }
+            const q = questions[currentQuestion];
+            if (selected.value === q.answer) {
+                document.getElementById('feedback').innerHTML = `<p style='color:green;'>Riktig!</p><button onclick='nextQuestion()'>Neste spørsmål</button>`;
+            } else {
+                document.getElementById('feedback').innerHTML = `<p style='color:red;'>Feil. Riktig svar er: ${q.answer}</p><button onclick='nextQuestion()'>Neste spørsmål</button>`;
+            }
+            document.getElementById('quiz').innerHTML = "";
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quiz').innerHTML = "<h2>Quiz fullført!</h2>";
+                document.getElementById('feedback').innerHTML = "";
+            }
+        }
+
+        window.onload = loadQuestion;
+    </script>
+</head>
+<body>
+    <h1>Quiz: Elektrisk og kjemisk energi</h1>
+    <div id='quiz'></div>
+    <div id='feedback'></div>
+</body>
+</html>
